@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: replace domain with the live production domain before launch -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.royalempirebouncer.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/services</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/services/male-bouncer</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/services/female-bouncer</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/services/vip-personal-security</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/services/professional-security</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/services/celebrity-bodyguard</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/services/wedding-reception-security</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/services/corporate-event-security</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/services/gunman-services</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/why-choose-us</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/gallery</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/contact</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/privacy-policy</loc><changefreq>monthly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://www.royalempirebouncer.com/terms-and-conditions</loc><changefreq>monthly</changefreq><priority>0.2</priority></url>
+</urlset>

@@ -1,0 +1,78 @@
+{
+  "gunman-detail": {
+    "w": 1086,
+    "h": 1448
+  },
+  "airport-vip-team": {
+    "w": 1671,
+    "h": 941
+  },
+  "female-bouncer-team": {
+    "w": 1086,
+    "h": 1448
+  },
+  "wedding-venue-bouncer": {
+    "w": 899,
+    "h": 1599
+  },
+  "client-escort": {
+    "w": 478,
+    "h": 866
+  },
+  "vip-protection-duo": {
+    "w": 1088,
+    "h": 1157
+  },
+  "team-trio": {
+    "w": 1089,
+    "h": 1445
+  },
+  "celebrity-escort": {
+    "w": 722,
+    "h": 1132
+  },
+  "stock-concert-crowd": {
+    "w": 2200,
+    "h": 1467
+  },
+  "stock-corporate-gathering": {
+    "w": 2200,
+    "h": 1467
+  },
+  "stock-dark-audience": {
+    "w": 2200,
+    "h": 1467
+  },
+  "stock-celebration-lights": {
+    "w": 2200,
+    "h": 1650
+  },
+  "night-venue-team": {
+    "w": 720,
+    "h": 1280
+  },
+  "red-carpet-escort": {
+    "w": 464,
+    "h": 832
+  },
+  "convoy-crowd-control": {
+    "w": 480,
+    "h": 854
+  },
+  "wedding-entry-lineup": {
+    "w": 720,
+    "h": 1280
+  },
+  "wedding-gate-team": {
+    "w": 720,
+    "h": 1280
+  },
+  "team-on-the-move": {
+    "w": 720,
+    "h": 1101
+  },
+  "airport-formation": {
+    "w": 716,
+    "h": 956
+  }
+}

@@ -1,0 +1,32 @@
+/* ───────── Design tokens ─────────
+   Raw CSS custom properties — usable anywhere (inline styles, SVG, third-party). */
+:root {
+  --c-black: #090909;
+  --c-charcoal: #121212;
+  --c-graphite: #1b1b1b;
+  --c-gold: #c9a44c;
+  --c-champagne: #e5c77a;
+  --c-ivory: #f5f1e8;
+  --c-white: #ffffff;
+  --c-muted: #a5a5a5;
+  --c-border: #34302a;
+  --c-success: #56866a;
+  --c-error: #d4776a;
+
+  --gold-gradient: linear-gradient(120deg, #b8913c 0%, #e5c77a 45%, #c9a44c 100%);
+
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --container: 1360px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-y: clamp(5rem, 10vw, 9rem);
+  --header-h: 84px;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
