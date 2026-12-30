@@ -46,13 +46,8 @@ export function AboutPreview() {
 
         <Reveal className="relative mx-auto w-full max-w-xl lg:max-w-none">
           <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line">
-            <ResponsiveImage image={images.vipDuo} sizes="(min-width:1024px) 45vw, 90vw" className="h-full w-full object-cover" />
+            <ResponsiveImage image={{ ...images.vipDuo, focus: '18% 10%' }} sizes="(min-width:1024px) 45vw, 90vw" className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
-          </div>
-          <div className="absolute -bottom-10 -left-4 w-[42%] overflow-hidden rounded-lg border-4 border-ink shadow-2xl sm:-left-10">
-            <div className="aspect-[3/4]">
-              <ResponsiveImage image={images.femaleTeam} sizes="25vw" className="h-full w-full object-cover" />
-            </div>
           </div>
           <div className="absolute -right-3 -top-3 h-28 w-28 border-r border-t border-gold/60 sm:-right-6 sm:-top-6" aria-hidden="true" />
         </Reveal>
