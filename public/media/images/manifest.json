@@ -1,4 +1,8 @@
 {
+  "hero-team-night": {
+    "w": 2108,
+    "h": 3747
+  },
   "gunman-detail": {
     "w": 1086,
     "h": 1448
@@ -74,5 +78,9 @@
   "airport-formation": {
     "w": 716,
     "h": 956
+  },
+  "brand-crest": {
+    "w": 845,
+    "h": 1003
   }
 }

@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
       title="Privacy Policy"
       path="/privacy-policy"
       description="How Royal Empire Bouncer collects, uses and protects information submitted through its website and enquiry form."
-      updated="[DATE OF PUBLICATION]"
+      updated="30 December 2026"
     >
       <p>
         This Privacy Policy explains how {site.name} (“we”, “us”, “our”), based in Patna, Bihar, India, collects, uses and protects
@@ -38,7 +38,7 @@ export default function PrivacyPolicy() {
       <p>Your information may be shared only where necessary:</p>
       <ul>
         <li>With our personnel and coordinators assigned to your requirement.</li>
-        <li>With service providers that help us operate this website or receive form submissions — [NAME OF FORM / HOSTING PROVIDER].</li>
+        <li>With service providers that help us operate this website or receive form submissions, such as our website hosting provider and our form service (Formspree).</li>
         <li>Where required by law, regulation, or a lawful request from a government authority.</li>
       </ul>
 
@@ -46,13 +46,12 @@ export default function PrivacyPolicy() {
       <p>
         We take reasonable steps to protect the information you share from unauthorised access, loss or misuse. However, no method
         of transmission over the internet is completely secure. We retain enquiry information only for as long as reasonably
-        necessary for the purposes described above — [RETENTION PERIOD, e.g. 12 months] — unless a longer period is required by law.
+        necessary for the purposes described above, generally up to 12 months, unless a longer period is required by law.
       </p>
 
       <h2>5. Cookies and analytics</h2>
       <p>
-        This website does not currently use advertising cookies or third-party analytics. [If analytics such as Google Analytics are
-        added, describe them here, including what is collected and how visitors can opt out.] Our contact page embeds a Google Maps view of
+        This website does not currently use advertising cookies or third-party analytics. Our contact page embeds a Google Maps view of
         our location; Google may receive standard technical information from your browser and set its own cookies when the map loads.
       </p>
 

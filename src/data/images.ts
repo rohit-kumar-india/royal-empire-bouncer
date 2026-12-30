@@ -20,9 +20,9 @@ export interface SiteImage {
 
 const base = '/media/images/';
 
-export const img = (key: ImageKey, alt: string, focus?: string): SiteImage => {
+export const img = (key: ImageKey, alt: string, focus?: string, lgMax = 1600): SiteImage => {
   const m = manifest[key];
-  const lgW = Math.min(1600, m.w);
+  const lgW = Math.min(lgMax, m.w);
   const smW = Math.min(720, m.w);
   return {
     src: `${base}${key}-lg.webp`,
@@ -36,6 +36,7 @@ export const img = (key: ImageKey, alt: string, focus?: string): SiteImage => {
 };
 
 export const images = {
+  heroTeamNight: img('hero-team-night', 'Royal Empire Bouncer security team in uniform standing together at a night event venue in Patna', '50% 68%', 1400),
   nightVenueTeam: img('night-venue-team', 'Royal Empire Bouncer team in black uniforms walking across an illuminated event venue at night', '50% 40%'),
   redCarpetEscort: img('red-carpet-escort', 'Security personnel escorting guests along a red-carpet corridor', '50% 45%'),
   convoyCrowd: img('convoy-crowd-control', 'Security team managing a crowd around a VIP vehicle during a street appearance', '50% 50%'),
@@ -59,7 +60,6 @@ export const images = {
 } satisfies Record<string, SiteImage>;
 
 export const videos = {
-  hero: { src: '/media/video/hero-night-team.mp4', poster: '/media/video/hero-night-team-poster.webp', label: 'Royal Empire Bouncer team walking across a lit venue at night' },
   teamWalk: { src: '/media/video/reel-team-walk.mp4', poster: '/media/video/reel-team-walk-poster.webp', label: 'Team moving together in formation' },
   weddingEntry: { src: '/media/video/reel-wedding-entry.mp4', poster: '/media/video/reel-wedding-entry-poster.webp', label: 'Bouncers forming an organised entry at a wedding venue' },
   redCarpet: { src: '/media/video/reel-red-carpet.mp4', poster: '/media/video/reel-red-carpet-poster.webp', label: 'Guest escort along a red-carpet corridor' },

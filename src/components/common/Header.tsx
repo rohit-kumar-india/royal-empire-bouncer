@@ -64,7 +64,7 @@ export function Header() {
           <Logo compact={scrolled} />
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-7 xl:gap-9">
+            <ul className="flex items-center gap-5 xl:gap-9">
               {mainNav.map((item) =>
                 item.children ? (
                   <li key={item.to} className="relative" onMouseEnter={openDropdown} onMouseLeave={scheduleClose}>
@@ -96,7 +96,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Button to="/contact" size="sm" className="hidden sm:inline-flex">
+            <Button to="/contact" size="sm" className="hidden sm:inline-flex lg:hidden xl:inline-flex">
               Get Security
             </Button>
             <button

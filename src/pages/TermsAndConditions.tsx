@@ -8,7 +8,7 @@ export default function TermsAndConditions() {
       title="Terms & Conditions"
       path="/terms-and-conditions"
       description="Terms and conditions for enquiries, bookings and security services provided by Royal Empire Bouncer, Patna."
-      updated="[DATE OF PUBLICATION]"
+      updated="30 December 2026"
     >
       <p>
         These Terms & Conditions apply to enquiries made through this website and to security services arranged by {site.name}
@@ -19,7 +19,7 @@ export default function TermsAndConditions() {
       <h2>1. Enquiries and bookings</h2>
       <ul>
         <li>Submitting an enquiry does not create a booking or guarantee availability.</li>
-        <li>A booking is confirmed only when we confirm it in writing (including by WhatsApp or email) and any agreed advance is received — [ADVANCE / CONFIRMATION TERMS].</li>
+        <li>A booking is confirmed only when we confirm it in writing (including by WhatsApp or email) and the agreed advance payment is received.</li>
         <li>You must provide accurate information about the event, venue, timings, expected attendance, and any known risks.</li>
       </ul>
 
@@ -32,9 +32,9 @@ export default function TermsAndConditions() {
       <h2>3. Pricing and quotations</h2>
       <ul>
         <li>Quotations depend on the number of personnel, duration, location, type of service, and special requirements.</li>
-        <li>Quotations are valid for [VALIDITY PERIOD] unless stated otherwise.</li>
-        <li>Additional hours, personnel, travel, or changes in scope may be charged separately — [OVERTIME / EXTRA CHARGES POLICY].</li>
-        <li>Payment terms: [PAYMENT TERMS AND ACCEPTED METHODS].</li>
+        <li>Quotations are valid for 7 days unless stated otherwise.</li>
+        <li>Additional hours, personnel, travel, or changes in scope will be charged extra at the agreed rates.</li>
+        <li>An advance may be required to confirm a booking. The balance is payable on or before the day of service by cash, UPI or bank transfer.</li>
       </ul>
 
       <h2>4. Service arrangements</h2>
@@ -54,8 +54,9 @@ export default function TermsAndConditions() {
 
       <h2>6. Cancellation and rescheduling</h2>
       <p>
-        [CANCELLATION POLICY — e.g. notice periods, applicable charges, and refund of advances.] Rescheduling requests are subject
-        to personnel availability on the new date.
+        Please inform us of any cancellation as early as possible. For cancellations made at least 48 hours before the scheduled
+        service, the advance may be refunded after deducting any costs already incurred. Advances for cancellations made within 48
+        hours of the service are generally not refundable. Rescheduling requests are subject to personnel availability on the new date.
       </p>
 
       <h2>7. Applicable laws and regulatory requirements</h2>
@@ -70,12 +71,12 @@ export default function TermsAndConditions() {
       <p>
         Our personnel act with reasonable care and professionalism. However, security services reduce risk but cannot eliminate it,
         and we do not guarantee that no incident, loss, or injury will occur. To the extent permitted by law, our liability for any
-        claim relating to a booking is limited to [LIABILITY CAP, e.g. the fees paid for that booking]. We are not liable for
+        claim relating to a booking is limited to the fees paid for that booking. We are not liable for
         losses caused by events outside our reasonable control, or by inaccurate information provided to us.
       </p>
 
       <h2>9. Governing law</h2>
-      <p>These terms are governed by the laws of India. Courts at Patna, Bihar shall have jurisdiction — [CONFIRM JURISDICTION].</p>
+      <p>These terms are governed by the laws of India. Courts at Patna, Bihar shall have jurisdiction.</p>
 
       <h2>10. Contact</h2>
       <p>

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Breadcrumb, breadcrumbSchema } from './Breadcrumb';
 import { Seo } from './Seo';
-import { PendingNote } from './PendingNote';
 
 interface Props {
   title: string;
@@ -28,11 +27,6 @@ export function LegalLayout({ title, path, description, updated, children }: Pro
       </section>
       <section className="section !pt-14">
         <div className="container-x max-w-4xl">
-          <PendingNote className="mb-12">
-            <strong className="font-semibold text-ivory">Draft for business review.</strong> This content is a template and must be
-            reviewed, edited and approved by Royal Empire Bouncer (and ideally a qualified legal advisor) before publication. Text in
-            [square brackets] needs to be completed.
-          </PendingNote>
           <article className="prose-legal">{children}</article>
         </div>
       </section>

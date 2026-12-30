@@ -31,7 +31,7 @@ export function Footer() {
       <div className="container-x grid gap-14 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1.1fr] lg:gap-10">
         <div>
           <Link to="/" className="inline-flex items-center gap-4" aria-label="Royal Empire Bouncer — home">
-            <Monogram size={58} />
+            <Monogram size={84} />
             <span className="font-display text-2xl font-semibold tracking-[0.08em] text-ivory">
               ROYAL EMPIRE
               <span className="block font-sans text-[0.62rem] font-semibold tracking-[0.42em] text-gold">BOUNCER</span>
@@ -102,7 +102,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line">
-        <div className="container-x flex flex-col gap-4 py-7 text-[13px] text-muted md:flex-row md:items-center md:justify-between">
+        <div className="container-x flex flex-col gap-4 pb-24 pt-7 text-[13px] text-muted md:flex-row md:items-center md:justify-between md:pb-7 md:pr-28">
           <p>© {year} {site.name}. All rights reserved. · Patna, Bihar, India</p>
           <ul className="flex flex-wrap gap-6">
             {legalNav.map((l) => (

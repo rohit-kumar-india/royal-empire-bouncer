@@ -27,6 +27,8 @@ const find = (needle) => {
 
 /** crop: fractions {top,bottom,left,right} trimmed off each edge */
 const photos = [
+  // Homepage hero (IMG_1420). Original is HEIC (iPhone); converted once to JPEG because sharp's prebuilt binary lacks HEVC.
+  { src: find('IMG_1420-converted'), name: 'hero-team-night', quality: { sm: 66, lg: 62 }, lgWidth: 1400 },
   { src: find('file_000000000d5c'), name: 'gunman-detail' },
   { src: find('file_00000000357c'), name: 'airport-vip-team' },
   { src: find('file_00000000b49c'), name: 'female-bouncer-team' },
@@ -53,7 +55,6 @@ const frames = [
 ];
 
 const videos = [
-  { src: find('VID-20261017-WA0009'), name: 'hero-night-team', start: 0, dur: 6.8 },
   { src: find('Royal_Empire_bouncers_'), name: 'reel-team-walk', start: 3, dur: 10 },
   { src: find('shubhx1691'), name: 'reel-wedding-entry', start: 1, dur: 12 },
   { src: find('VID-20260112-WA0002'), name: 'reel-red-carpet', start: 0, dur: 10 },
@@ -62,7 +63,7 @@ const videos = [
 
 const ff = (args) => execFileSync(ffmpegPath, ['-v', 'error', '-y', ...args], { stdio: 'inherit' });
 
-async function exportImage(input, name, crop) {
+async function exportImage(input, name, crop, opts = {}) {
   let img = sharp(input).rotate();
   const meta = await img.metadata();
   let { width: w, height: h } = meta;
@@ -76,17 +77,17 @@ async function exportImage(input, name, crop) {
     w = cw; h = ch;
   }
   const buf = await img.toBuffer();
-  for (const [suffix, width] of [['sm', 720], ['lg', 1600]]) {
+  for (const [suffix, width] of [['sm', 720], ['lg', opts.lgWidth ?? 1600]]) {
     await sharp(buf)
       .resize({ width: Math.min(width, w), withoutEnlargement: true })
-      .webp({ quality: suffix === 'sm' ? 72 : 78, effort: 5 })
+      .webp({ quality: opts.quality?.[suffix] ?? (suffix === 'sm' ? 72 : 78), effort: 6 })
       .toFile(path.join(OUT_IMG, `${name}-${suffix}.webp`));
   }
   return { w, h };
 }
 
 const manifest = {};
-for (const p of photos) manifest[p.name] = await exportImage(p.src, p.name, p.crop);
+for (const p of photos) manifest[p.name] = await exportImage(p.src, p.name, p.crop, p);
 for (const f of frames) {
   const tmp = path.join(TMP, `${f.name}.png`);
   ff(['-ss', String(f.t), '-i', f.src, '-frames:v', '1', tmp]);
@@ -102,16 +103,37 @@ for (const v of videos) {
   await sharp(tmp).resize({ width: 540 }).webp({ quality: 70 }).toFile(path.join(OUT_VID, `${v.name}-poster.webp`));
 }
 
+// Brand crest (Regal Gold Bodyguard Crest.png) → trimmed WebP logo sizes + favicons
+const OUT_BRAND = path.join(root, 'public', 'brand');
+fs.mkdirSync(OUT_BRAND, { recursive: true });
+const crestSrc = await sharp(find('Regal Gold Bodyguard Crest')).trim({ threshold: 10 }).png().toBuffer();
+const crestMeta = await sharp(crestSrc).metadata();
+for (const w of [56, 112, 224, 448]) {
+  await sharp(crestSrc).resize({ width: w }).webp({ quality: 88, alphaQuality: 100, effort: 6 }).toFile(path.join(OUT_BRAND, `crest-${w}.webp`));
+}
+const squareIcon = async (size, pad, bg) => {
+  const inner = Math.round(size * (1 - pad * 2));
+  const icon = await sharp(crestSrc).resize({ width: inner, height: inner, fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+  return sharp({ create: { width: size, height: size, channels: 4, background: bg } }).composite([{ input: icon, gravity: 'centre' }]).png();
+};
+const clear = { r: 0, g: 0, b: 0, alpha: 0 };
+const black = { r: 9, g: 9, b: 9, alpha: 1 };
+await (await squareIcon(32, 0, clear)).toFile(path.join(root, 'public', 'favicon-32.png'));
+await (await squareIcon(192, 0.04, clear)).toFile(path.join(root, 'public', 'favicon-192.png'));
+await (await squareIcon(180, 0.1, black)).toFile(path.join(root, 'public', 'apple-touch-icon.png'));
+manifest['brand-crest'] = { w: crestMeta.width, h: crestMeta.height };
+
 // Open Graph share image (1200x630) — team photo, darkened, with brand lockup
-const og = await sharp(path.join(OUT_IMG, 'vip-protection-duo-lg.webp'))
-  .resize(1200, 630, { fit: 'cover', position: 'top' }).modulate({ brightness: 0.45, saturation: 0.6 }).toBuffer();
+const og = await sharp(path.join(OUT_IMG, 'hero-team-night-lg.webp'))
+  .resize(1200, 630, { fit: 'cover', position: 'centre' }).modulate({ brightness: 0.45, saturation: 0.6 }).toBuffer();
 const ogText = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
   <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#C9A44C" stroke-opacity=".5"/>
-  <text x="600" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="76" fill="#F5F1E8" letter-spacing="6">ROYAL EMPIRE</text>
-  <text x="600" y="360" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#C9A44C" letter-spacing="14">BOUNCER · PATNA, BIHAR</text>
-  <text x="600" y="440" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#E5C77A" letter-spacing="3">Bouncer, Bodyguard &amp; Event Security Services</text>
+  <text x="600" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="76" fill="#F5F1E8" letter-spacing="6">ROYAL EMPIRE</text>
+  <text x="600" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#C9A44C" letter-spacing="14">BOUNCER · PATNA, BIHAR</text>
+  <text x="600" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#E5C77A" letter-spacing="3">Bouncer, Bodyguard &amp; Event Security Services</text>
 </svg>`);
-await sharp(og).composite([{ input: ogText }]).jpeg({ quality: 82 }).toFile(path.join(root, 'public', 'og-image.jpg'));
+const crest = await sharp(crestSrc).resize({ height: 170 }).png().toBuffer();
+await sharp(og).composite([{ input: ogText }, { input: crest, left: 528, top: 70 }]).jpeg({ quality: 82 }).toFile(path.join(root, 'public', 'og-image.jpg'));
 
 fs.writeFileSync(path.join(OUT_IMG, 'manifest.json'), JSON.stringify(manifest, null, 2));
 console.log('Assets written:', Object.keys(manifest).length, 'images,', videos.length, 'videos');

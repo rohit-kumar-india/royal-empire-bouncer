@@ -16,7 +16,7 @@ export function localBusinessSchema() {
       'Professional bouncer, personal security, bodyguard and event security services based in Patna, Bihar.',
     url: absoluteUrl('/'),
     image: absoluteUrl('/og-image.jpg'),
-    logo: absoluteUrl('/favicon.svg'),
+    logo: absoluteUrl('/brand/crest-448.webp'),
     address: {
       '@type': 'PostalAddress',
       addressLocality: site.city,

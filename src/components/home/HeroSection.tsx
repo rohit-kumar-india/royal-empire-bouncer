@@ -1,16 +1,29 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { ArrowRight, FileText, Phone } from 'lucide-react';
 import { Button } from '../common/Button';
-import { ResponsiveImage } from '../common/ResponsiveImage';
-import { InViewVideo } from '../common/InViewVideo';
-import { images, videos } from '../../data/images';
+import { WhatsAppIcon } from '../common/SocialIcons';
+import { images } from '../../data/images';
+import { contact } from '../../config/site';
 import { EASE } from '../../utils/motion';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
+const hero = images.heroTeamNight;
+
 const lines = [
-  { text: 'Your Safety.', gold: false },
-  { text: 'Our Royal', gold: true },
-  { text: 'Responsibility.', gold: true },
+  { key: 'l1', content: <>Premium Security &amp;</>, gold: false },
+  { key: 'l2', content: <>Protection Services</>, gold: true },
+  {
+    key: 'l3',
+    content: (
+      <>
+        <span className="font-medium normal-case italic text-ivory/75">in </span>
+        <span className="text-gold-gradient">Patna, Bihar</span>
+      </>
+    ),
+    gold: false,
+  },
 ];
 
 export function HeroSection() {
@@ -18,104 +31,129 @@ export function HeroSection() {
   const reduce = useReducedMotion();
   const isDesktop = useMediaQuery('(min-width: 1024px)');
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '18%']);
-  const frameY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-10%']);
-  const fadeOut = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  // Parallax on desktop only — on mobile the photo is the full hero background.
+  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', reduce || !isDesktop ? '0%' : '12%']);
+  const fadeOut = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  const wa = contact.whatsappHref('Hello Royal Empire Bouncer, I would like a quotation for security services. ');
+
+  const reveal = (delay: number) => ({
+    initial: { opacity: 0, y: 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.9, ease: EASE, delay },
+  });
 
   return (
-    <section ref={ref} className="grain relative isolate flex min-h-[100svh] items-center overflow-hidden" aria-labelledby="hero-heading">
-      {/* Desktop backdrop — atmospheric event lights; Mobile backdrop — full-bleed team video */}
-      <motion.div style={{ y: bgY }} className="absolute inset-0 -z-20">
-        {isDesktop ? (
-          <div className="h-full w-full" style={{ animation: reduce ? undefined : 'slow-zoom 3s cubic-bezier(.22,1,.36,1) both' }}>
-          <ResponsiveImage image={images.stockConcertCrowd} priority grade="deep" alt="" className="h-full w-full object-cover opacity-60" />
-        </div>
-        ) : (
-          <InViewVideo video={videos.hero} eager className="h-full w-full object-cover opacity-55" />
-        )}
+    <section
+      ref={ref}
+      className="grain relative isolate flex h-[100svh] min-h-[600px] overflow-hidden bg-ink lg:h-auto lg:min-h-[100svh] lg:items-center"
+      aria-labelledby="hero-heading"
+    >
+      {/*
+        Team photograph.
+        Mobile: full-bleed behind the whole hero — content sits on top of it.
+        Desktop: fills the right side at full height, fading into black on the left.
+      */}
+      <motion.div style={{ y: imgY }} className="absolute inset-0 -z-20 lg:left-auto lg:w-[60%] xl:w-[56%]">
+        <motion.img
+          src={hero.src}
+          srcSet={hero.srcSet}
+          sizes="(min-width:1024px) 60vw, 100vw"
+          width={hero.width}
+          height={hero.height}
+          alt={hero.alt}
+          fetchPriority="high"
+          decoding="async"
+          initial={reduce ? false : { scale: 1.08, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.8, ease: EASE }}
+          className="h-full w-full object-cover object-[50%_50%] [filter:saturate(0.85)_contrast(1.06)_brightness(0.92)] lg:object-[50%_68%]"
+        />
       </motion.div>
-      <div className="overlay-hero absolute inset-0 -z-10" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_45%,rgba(201,164,76,0.12),transparent_55%)]" />
 
-      <div className="container-x grid w-full items-center gap-16 pb-28 pt-36 lg:grid-cols-[1.3fr_0.7fr] lg:pb-24 lg:pt-32">
-        <motion.div style={{ opacity: fadeOut }}>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
-            className="eyebrow !items-start !leading-relaxed [&::before]:mt-[0.7em]"
-          >
-            <span>Premium Security &amp; Protection Services<span className="hidden text-ivory/50 sm:inline"> &nbsp;|&nbsp; </span><span className="block sm:inline">Patna, Bihar</span></span>
-          </motion.p>
+      {/* Mobile overlay — darkened sky behind the headline, clear middle for the team, dark base for the buttons */}
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,9,9,0.85)_0%,rgba(9,9,9,0.55)_28%,rgba(9,9,9,0.05)_48%,rgba(9,9,9,0.15)_66%,rgba(9,9,9,0.92)_88%,#090909_100%)] lg:hidden" />
+      {/* Desktop overlay — fade to black on the left */}
+      <div className="absolute inset-0 -z-10 hidden lg:block lg:bg-[linear-gradient(90deg,#090909_0%,#090909_38%,rgba(9,9,9,0.75)_52%,rgba(9,9,9,0.15)_75%,rgba(9,9,9,0.35)_100%),linear-gradient(180deg,rgba(9,9,9,0.6)_0%,transparent_25%,transparent_70%,#090909_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_60%,rgba(201,164,76,0.10),transparent_55%)]" />
 
-          <h1 id="hero-heading" className="t-hero mt-7 uppercase text-ivory">
-            {lines.map((l, i) => (
-              <span key={l.text} className="block overflow-hidden pb-[0.06em]">
-                <motion.span
-                  className={`block ${l.gold ? 'text-gold-gradient' : ''}`}
-                  initial={reduce ? false : { y: '105%' }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 1.1, ease: EASE, delay: 0.35 + i * 0.13 }}
-                >
-                  {l.text}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.9 }}
-            className="lead mt-8 max-w-xl"
-          >
-            Professional security solutions tailored for individuals, VIPs, celebrities, weddings, corporate events, and special occasions.
-            Experience confidence with Royal Empire Bouncer.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 1.05 }}
-            className="mt-11 flex flex-col gap-4 sm:flex-row"
-          >
-            <Button to="/services">Explore Our Services</Button>
-            <Button to="/contact" variant="secondary">Request Security</Button>
-          </motion.div>
-        </motion.div>
-
-        {/* Framed vertical reel — desktop */}
-        {isDesktop && (
-        <motion.figure
-          style={{ y: frameY }}
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, ease: EASE, delay: 0.5 }}
-          className="relative justify-self-end"
+      <div className="container-x relative flex w-full flex-col pb-[84px] pt-[92px] md:pb-10 lg:block lg:pb-24 lg:pt-32">
+        <motion.div
+          style={{ opacity: isDesktop ? fadeOut : 1 }}
+          className="flex h-full flex-col justify-between lg:block lg:h-auto lg:max-w-[52%] xl:max-w-[50%]"
         >
-          <div className="absolute -inset-4 rounded-[18px] border border-gold/25" aria-hidden="true" />
-          <div className="relative aspect-[9/16] h-[min(68vh,640px)] overflow-hidden rounded-xl border border-gold/40 bg-graphite shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]">
-            <InViewVideo video={videos.hero} eager className="grade h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-ivory/90">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
-              </span>
-              Our team on duty
-            </figcaption>
+          {/* Top block — headline (sits in the dark sky on mobile) */}
+          <div>
+            <h1
+              id="hero-heading"
+              className="font-display text-[clamp(1.75rem,8.2vw,2.75rem)] font-semibold uppercase leading-[1.02] text-ivory sm:text-[clamp(2.5rem,6vw,3.75rem)] lg:text-[min(4.75rem,3.7vw)]"
+            >
+              {lines.map((l, i) => (
+                <span key={l.key} className="block overflow-hidden pb-[0.06em]">
+                  <motion.span
+                    className={`block ${l.gold ? 'text-gold-gradient' : ''}`}
+                    initial={reduce ? false : { y: '105%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 1.1, ease: EASE, delay: 0.3 + i * 0.13 }}
+                  >
+                    {l.content}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
+
+            <motion.p {...reveal(0.85)} className="mt-4 max-w-md text-[14px] leading-relaxed text-ivory/80 sm:hidden">
+              Bouncers, bodyguards &amp; event security — available 24/7.
+            </motion.p>
+            <motion.p {...reveal(0.85)} className="lead mt-7 hidden max-w-xl sm:block lg:mt-8">
+              Professional security solutions tailored for individuals, VIPs, celebrities, weddings, corporate events, and special occasions.
+            </motion.p>
           </div>
-        </motion.figure>
-        )}
+
+          {/* Bottom block — actions: Call, WhatsApp, then Quote */}
+          <div>
+            <motion.div {...reveal(1)} className="mt-9 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4 lg:mt-11">
+              {contact.phoneHref ? (
+                <Button href={contact.phoneHref} icon={Phone} ariaLabel={`Call ${contact.phoneDisplay}`}>
+                  Call Now
+                </Button>
+              ) : (
+                <Button to="/contact#contact-options" icon={Phone}>Call Now</Button>
+              )}
+              {wa ? (
+                <Button href={wa} variant="secondary" icon={null} ariaLabel="Chat on WhatsApp (opens in a new tab)" className="bg-ink/40 backdrop-blur-sm">
+                  <span className="inline-flex items-center gap-2"><WhatsAppIcon size={17} /> WhatsApp</span>
+                </Button>
+              ) : (
+                <Button to="/contact#enquiry" variant="secondary" icon={null} className="bg-ink/40 backdrop-blur-sm">
+                  <span className="inline-flex items-center gap-2"><WhatsAppIcon size={17} /> WhatsApp</span>
+                </Button>
+              )}
+              <Button to="/contact#enquiry" variant="secondary" icon={FileText} className="col-span-2 bg-ink/40 backdrop-blur-sm sm:col-span-1">
+                Get a Free Quote
+              </Button>
+            </motion.div>
+
+            <motion.div {...reveal(1.2)} className="mt-7 hidden flex-wrap items-center gap-x-6 gap-y-3 sm:flex">
+              <Link to="/services" className="link-arrow">
+                Explore Our Services <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+              {contact.phoneHref && (
+                <a href={contact.phoneHref} className="text-[13px] font-semibold tracking-[0.08em] text-ivory/70 transition-colors hover:text-champagne">
+                  {contact.phoneDisplay} · Available 24/7
+                </a>
+              )}
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Scroll indicator (large desktop) */}
       <motion.a
         href="#introduction"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 hidden md:flex -translate-x-1/2 flex-col items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.35em] text-muted transition-colors hover:text-champagne"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.35em] text-muted transition-colors hover:text-champagne xl:flex"
         aria-label="Scroll to introduction"
       >
         Scroll
