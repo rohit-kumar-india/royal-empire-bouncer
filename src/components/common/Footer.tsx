@@ -30,11 +30,11 @@ export function Footer() {
 
       <div className="container-x grid gap-14 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1.1fr] lg:gap-10">
         <div>
-          <Link to="/" className="inline-flex items-center gap-4" aria-label="Royal Empire Bouncer — home">
+          <Link to="/" className="inline-flex flex-col items-start gap-4" aria-label="Royal Empire Bouncer — home">
             <Monogram size={84} />
-            <span className="font-display text-2xl font-semibold tracking-[0.08em] text-ivory">
-              ROYAL EMPIRE
-              <span className="block font-sans text-[0.62rem] font-semibold tracking-[0.42em] text-gold">BOUNCER</span>
+            <span className="whitespace-nowrap font-display text-[1.2rem] font-semibold tracking-[0.06em] text-ivory sm:text-[1.4rem] lg:text-[1.1rem] xl:text-[1.35rem]">
+              ROYAL EMPIRE BOUNCER
+              <span className="mt-1 block font-sans text-[0.62rem] font-semibold tracking-[0.42em] text-gold">PATNA</span>
             </span>
           </Link>
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">

@@ -2,7 +2,7 @@
  * Asset pipeline — converts raw files in /resources into optimised web assets in /public/media.
  *   npm run assets
  * Images  -> WebP at 720w (-sm) and 1600w (-lg), never upscaled.
- * Videos  -> muted H.264 MP4 loops (max 960px tall, faststart) + WebP poster.
+ * Videos  -> muted H.264 MP4 clips (540px wide, faststart) + WebP poster still in the image manifest.
  * To swap a photo: drop the new file in /resources, update the mapping below, rerun.
  */
 import fs from 'node:fs';
@@ -37,6 +37,14 @@ const photos = [
   { src: find('IMG_20261030_203315'), name: 'vip-protection-duo' },
   { src: find('7.42.09 PM'), name: 'team-trio' },
   { src: find('8.06.36 PM'), name: 'celebrity-escort', crop: { bottom: 0.1 } },
+  // Added Dec 2026 — vivo phone watermark trimmed from the bottom of the two hall line-up shots
+  { src: find('IMG-20260430-WA0008'), name: 'male-bouncer-team', crop: { bottom: 0.085 } },
+  { src: find('IMG-20260430-WA0011'), name: 'male-bouncer-lineup', crop: { bottom: 0.085 } },
+  { src: find('IMG-20260312-WA0059'), name: 'wedding-stage-team' },
+  { src: find('IMG-20251209-WA0005'), name: 'wedding-couple-guard' },
+  { src: find('IMG-20260310-WA0005'), name: 'hotel-lobby-bouncer' },
+  { src: find('Snapchat-1855206214'), name: 'armed-guard-portrait' },
+  { src: find('IMG_7053-converted'), name: 'night-event-team', lgWidth: 1400 },
   { src: path.join(RES, 'stock', 'concert-crowd.jpg'), name: 'stock-concert-crowd' },
   { src: path.join(RES, 'stock', 'corporate-gathering.jpg'), name: 'stock-corporate-gathering' },
   { src: path.join(RES, 'stock', 'dark-audience.jpg'), name: 'stock-dark-audience' },
@@ -50,15 +58,22 @@ const frames = [
   { src: find('VID-20261012-WA0038'), t: 1, name: 'convoy-crowd-control' },
   { src: find('shubhx1691'), t: 3, name: 'wedding-entry-lineup' },
   { src: find('shubhx1691'), t: 25, name: 'wedding-gate-team' },
-  { src: find('Royal_Empire_bouncers_'), t: 5, name: 'team-on-the-move', crop: { top: 0.14 } },
+  { src: find('Royal_Empire_bouncers_🥷'), t: 5, name: 'team-on-the-move', crop: { top: 0.14 } },
   { src: find('Sharda_Kapoor'), t: 5, name: 'airport-formation', crop: { top: 0.13, bottom: 0.12 } },
 ];
 
-const videos = [
-  { src: find('Royal_Empire_bouncers_'), name: 'reel-team-walk', start: 3, dur: 10 },
-  { src: find('shubhx1691'), name: 'reel-wedding-entry', start: 1, dur: 12 },
-  { src: find('VID-20260112-WA0002'), name: 'reel-red-carpet', start: 0, dur: 10 },
-  { src: find('VID-20261012-WA0038'), name: 'reel-convoy', start: 0, dur: 4.2 },
+/** Full-length gallery clips (muted, played in the lightbox) + a poster still registered in the manifest */
+const galleryVideos = [
+  { src: find('Royal_Empire_bouncers_🥷'), name: 'gv-team-walk', start: 3, dur: 17, t: 5, crop: { top: 0.14 } },
+  { src: find('Royal_Empire_bouncers_Patna'), name: 'gv-team-patna', start: 0, dur: 14, t: 2 },
+  { src: find('अपना'), name: 'gv-apna-system', start: 0, dur: 12.4, t: 2 },
+  { src: find('Sharda_Kapoor'), name: 'gv-celebrity-airport', start: 0, dur: 20, t: 5, crop: { top: 0.13, bottom: 0.12 } },
+  { src: find('shubhx1691'), name: 'gv-wedding-entry', start: 0, dur: 20, t: 3 },
+  { src: find('VID_20261229'), name: 'gv-wedding-walk', start: 0, dur: 20, t: 10 },
+  { src: find('VID-20261218'), name: 'gv-venue-team', start: 3, dur: 19, t: 4 },
+  { src: find('VID-20261017-WA0009'), name: 'gv-night-venue', start: 0, dur: 20, t: 3 },
+  { src: find('VID-20260112-WA0002'), name: 'gv-red-carpet', start: 0, dur: 20, t: 3 },
+  { src: find('VID-20261012-WA0038'), name: 'gv-convoy', start: 0, dur: 20, t: 1 },
 ];
 
 const ff = (args) => execFileSync(ffmpegPath, ['-v', 'error', '-y', ...args], { stdio: 'inherit' });
@@ -93,14 +108,14 @@ for (const f of frames) {
   ff(['-ss', String(f.t), '-i', f.src, '-frames:v', '1', tmp]);
   manifest[f.name] = await exportImage(tmp, f.name, f.crop);
 }
-for (const v of videos) {
-  const out = path.join(OUT_VID, `${v.name}.mp4`);
+
+for (const v of galleryVideos) {
   ff(['-ss', String(v.start), '-t', String(v.dur), '-i', v.src, '-an',
     '-vf', "scale='min(540,iw)':-2,fps=30", '-c:v', 'libx264', '-profile:v', 'main',
-    '-preset', 'slow', '-crf', '27', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
+    '-preset', 'slow', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(OUT_VID, `${v.name}.mp4`)]);
   const tmp = path.join(TMP, `${v.name}-poster.png`);
-  ff(['-ss', String(v.start + 0.5), '-i', v.src, '-frames:v', '1', tmp]);
-  await sharp(tmp).resize({ width: 540 }).webp({ quality: 70 }).toFile(path.join(OUT_VID, `${v.name}-poster.webp`));
+  ff(['-ss', String(v.t), '-i', v.src, '-frames:v', '1', tmp]);
+  manifest[v.name] = await exportImage(tmp, v.name, v.crop);
 }
 
 // Brand crest (Regal Gold Bodyguard Crest.png) → trimmed WebP logo sizes + favicons
@@ -128,12 +143,12 @@ const og = await sharp(path.join(OUT_IMG, 'hero-team-night-lg.webp'))
   .resize(1200, 630, { fit: 'cover', position: 'centre' }).modulate({ brightness: 0.45, saturation: 0.6 }).toBuffer();
 const ogText = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
   <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#C9A44C" stroke-opacity=".5"/>
-  <text x="600" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="76" fill="#F5F1E8" letter-spacing="6">ROYAL EMPIRE</text>
-  <text x="600" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#C9A44C" letter-spacing="14">BOUNCER · PATNA, BIHAR</text>
+  <text x="600" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="64" fill="#F5F1E8" letter-spacing="5">ROYAL EMPIRE BOUNCER</text>
+  <text x="600" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#C9A44C" letter-spacing="14">PATNA, BIHAR</text>
   <text x="600" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#E5C77A" letter-spacing="3">Bouncer, Bodyguard &amp; Event Security Services</text>
 </svg>`);
 const crest = await sharp(crestSrc).resize({ height: 170 }).png().toBuffer();
 await sharp(og).composite([{ input: ogText }, { input: crest, left: 528, top: 70 }]).jpeg({ quality: 82 }).toFile(path.join(root, 'public', 'og-image.jpg'));
 
 fs.writeFileSync(path.join(OUT_IMG, 'manifest.json'), JSON.stringify(manifest, null, 2));
-console.log('Assets written:', Object.keys(manifest).length, 'images,', videos.length, 'videos');
+console.log('Assets written:', Object.keys(manifest).length, 'images,', galleryVideos.length, 'videos');

@@ -30,8 +30,8 @@ export function Logo({ compact = false }: { compact?: boolean }) {
     <Link to="/" className="group flex items-center gap-3" aria-label="Royal Empire Bouncer — home">
       <Monogram size={compact ? 48 : 58} className="transition-transform duration-500 group-hover:scale-105" />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.35rem] font-semibold tracking-[0.08em] text-ivory sm:text-[1.5rem]">ROYAL EMPIRE</span>
-        <span className="mt-1 text-[0.6rem] font-semibold tracking-[0.42em] text-gold">BOUNCER · PATNA</span>
+        <span className="whitespace-nowrap font-display text-[clamp(0.92rem,4.3vw,1.12rem)] font-semibold tracking-[0.06em] text-ivory sm:text-[1.4rem] lg:text-[1.15rem] 2xl:text-[1.4rem]">ROYAL EMPIRE BOUNCER</span>
+        <span className="mt-1 text-[0.6rem] font-semibold tracking-[0.42em] text-gold">PATNA</span>
       </span>
     </Link>
   );

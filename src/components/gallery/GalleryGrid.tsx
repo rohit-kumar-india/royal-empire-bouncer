@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { Expand } from 'lucide-react';
+import { Expand, Play } from 'lucide-react';
 import type { GalleryItem } from '../../data/gallery';
 import { ResponsiveImage, StockTag } from '../common/ResponsiveImage';
 import { EASE } from '../../utils/motion';
@@ -28,7 +28,7 @@ export function GalleryGrid({ items, onOpen }: { items: GalleryItem[]; onOpen: (
               type="button"
               onClick={() => onOpen(i)}
               className="group relative block h-full w-full overflow-hidden rounded-lg border border-line text-left"
-              aria-label={`Open image: ${item.caption}`}
+              aria-label={`${item.video ? 'Play video' : 'Open image'}: ${item.caption}`}
             >
               <ResponsiveImage
                 image={item.image}
@@ -36,6 +36,11 @@ export function GalleryGrid({ items, onOpen }: { items: GalleryItem[]; onOpen: (
                 className="h-full w-full object-cover transition-transform duration-[1000ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.07]"
               />
               {item.image.source === 'stock' && <StockTag className="absolute left-3 top-3" />}
+              {item.video && (
+                <span className="pointer-events-none absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-gold/60 bg-ink/60 text-champagne backdrop-blur transition-transform duration-500 group-hover:scale-110" aria-hidden="true">
+                  <Play size={22} strokeWidth={1.5} className="translate-x-[2px] fill-current" />
+                </span>
+              )}
               <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
               <span className="absolute inset-x-0 bottom-0 flex translate-y-3 items-end justify-between gap-3 p-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                 <span>

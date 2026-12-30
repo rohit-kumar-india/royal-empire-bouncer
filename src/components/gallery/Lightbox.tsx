@@ -42,7 +42,7 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
       else if (e.key === 'ArrowLeft') go(-1);
       else if (e.key === 'Tab' && dialogRef.current) {
         // focus trap
-        const f = dialogRef.current.querySelectorAll<HTMLElement>('button');
+        const f = dialogRef.current.querySelectorAll<HTMLElement>('button, video');
         const first = f[0];
         const last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) {
@@ -67,7 +67,7 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Image viewer"
+          aria-label="Gallery viewer"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -84,7 +84,7 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
               type="button"
               onClick={onClose}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ivory transition-colors hover:border-gold hover:text-champagne"
-              aria-label="Close image viewer (Escape)"
+              aria-label="Close viewer (Escape)"
             >
               <X size={20} strokeWidth={1.5} />
             </button>
@@ -99,7 +99,7 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.35, ease: EASE }}
                 className="flex h-full max-h-full flex-col items-center justify-center"
-                drag="x"
+                drag={item.video ? false : "x"}
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.25}
                 onDragEnd={(_, info) => {
@@ -107,6 +107,20 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
                   else if (info.offset.x > 80) go(-1);
                 }}
               >
+                {item.video ? (
+                  <video
+                    key={item.video.src}
+                    src={item.video.src}
+                    poster={item.image.src}
+                    controls
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    aria-label={item.video.label}
+                    className="max-h-[calc(100svh-12rem)] w-auto max-w-full rounded-md bg-black object-contain"
+                  />
+                ) : (
                 <img
                   src={item.image.src}
                   srcSet={item.image.srcSet}
@@ -115,6 +129,7 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
                   className="max-h-[calc(100svh-12rem)] w-auto max-w-full select-none rounded-md object-contain"
                   draggable={false}
                 />
+                )}
                 <figcaption className="mt-4 text-center">
                   <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
                     {item.category}

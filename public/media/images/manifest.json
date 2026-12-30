@@ -35,6 +35,34 @@
     "w": 722,
     "h": 1132
   },
+  "male-bouncer-team": {
+    "w": 685,
+    "h": 1464
+  },
+  "male-bouncer-lineup": {
+    "w": 686,
+    "h": 1464
+  },
+  "wedding-stage-team": {
+    "w": 3024,
+    "h": 4032
+  },
+  "wedding-couple-guard": {
+    "w": 935,
+    "h": 1063
+  },
+  "hotel-lobby-bouncer": {
+    "w": 864,
+    "h": 864
+  },
+  "armed-guard-portrait": {
+    "w": 1080,
+    "h": 1911
+  },
+  "night-event-team": {
+    "w": 2268,
+    "h": 4032
+  },
   "stock-concert-crowd": {
     "w": 2200,
     "h": 1467
@@ -78,6 +106,46 @@
   "airport-formation": {
     "w": 716,
     "h": 956
+  },
+  "gv-team-walk": {
+    "w": 720,
+    "h": 1101
+  },
+  "gv-team-patna": {
+    "w": 720,
+    "h": 1278
+  },
+  "gv-apna-system": {
+    "w": 720,
+    "h": 1280
+  },
+  "gv-celebrity-airport": {
+    "w": 716,
+    "h": 956
+  },
+  "gv-wedding-entry": {
+    "w": 720,
+    "h": 1280
+  },
+  "gv-wedding-walk": {
+    "w": 1080,
+    "h": 1920
+  },
+  "gv-venue-team": {
+    "w": 480,
+    "h": 864
+  },
+  "gv-night-venue": {
+    "w": 720,
+    "h": 1280
+  },
+  "gv-red-carpet": {
+    "w": 464,
+    "h": 832
+  },
+  "gv-convoy": {
+    "w": 480,
+    "h": 854
   },
   "brand-crest": {
     "w": 845,

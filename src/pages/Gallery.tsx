@@ -44,7 +44,7 @@ export default function Gallery() {
         crumbs={crumbs}
       />
 
-      <section className="section !pt-16" aria-label="Photo gallery">
+      <section className="section !pt-16" aria-label="Photo and video gallery">
         <div className="container-x">
           <Reveal className="mb-12">
             <GalleryFilter
