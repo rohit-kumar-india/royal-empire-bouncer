@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # TODO: replace domain with the live production domain before launch
-Sitemap: https://www.royalempirebouncer.com/sitemap.xml
+Sitemap: https://www.royalempirebouncerpatna.com/sitemap.xml

@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Bouncer Services in Patna | Royal Empire Bouncer – VIP & Event Security"
+        title="Royal Empire Bouncer Patna | Best Bouncer in Patna | Patna Bouncer | Professional Security Services"
         description="Royal Empire Bouncer offers male & female bouncers, VIP personal security, celebrity bodyguards, wedding and corporate event security in Patna, Bihar. Request a quote."
         path="/"
         jsonLd={[localBusinessSchema()]}

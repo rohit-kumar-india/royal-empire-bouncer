@@ -11,8 +11,8 @@ export const site = {
   name: 'Royal Empire Bouncer',
   shortName: 'Royal Empire',
   tagline: 'Premium Security & Protection Services',
-  /** TODO: replace with the live production domain (no trailing slash). */
-  url: 'https://www.royalempirebouncer.com',
+  /** Live production domain (no trailing slash). Used for canonical URLs, Open Graph and schema. */
+  url: 'https://www.royalempirebouncerpatna.com',
   city: 'Patna',
   region: 'Bihar',
   country: 'India',
